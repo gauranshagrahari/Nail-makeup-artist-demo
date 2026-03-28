@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GLAZE | Trendy Nail Studio India</title>
+  <!-- Google Fonts & Smooth -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fef7fc;
+      color: #2d1b2c;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Pastel & Modern Theme */
+    :root {
+      --pink-soft: #ffb7c5;
+      --pink-primary: #f9a8ba;
+      --purple-mist: #d9b8ff;
+      --lavender: #e9d5ff;
+      --dark-berry: #3d2b3a;
+      --shadow-sm: 0 12px 28px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.02);
+      --shadow-hover: 0 20px 32px -12px rgba(0,0,0,0.12);
+    }
+
+    /* Sticky Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,245,0.92);
+      backdrop-filter: blur(14px);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.7rem;
+      background: linear-gradient(135deg, #c85c8e, #b56ab3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #3b2a3a;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { color: #c85c8e; }
+    .menu-icon {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary, .whatsapp-float {
+      border-radius: 60px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: #25D366;
+      color: white;
+      padding: 12px 28px;
+      box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+    }
+    .btn-primary:hover { background: #20b859; transform: scale(0.97); }
+    .btn-secondary {
+      background: transparent;
+      border: 1.5px solid #2d1b2c;
+      color: #2d1b2c;
+      padding: 12px 28px;
+    }
+    .btn-secondary:hover { background: #2d1b2c10; }
+
+    /* floating whatsapp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      z-index: 1100;
+      transition: 0.2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.06); background: #20b859; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #ff9eb5, #d9a7e0);
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-bg-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,215,235,0.7), rgba(210,180,230,0.65));
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      max-width: 700px;
+    }
+    .hero h1 { font-size: 2.9rem; font-weight: 800; color: #1f141f; text-shadow: 2px 2px 12px rgba(255,255,240,0.5);}
+    .hero p { font-size: 1.2rem; margin: 1rem 0 1.6rem; font-weight: 600; color: #2d1b2c;}
+    .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .psych-badge {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(255,255,240,0.85);
+      backdrop-filter: blur(4px);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* sections common */
+    .section {
+      padding: 4rem 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, #b84c74, #9b4d96);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .card-grid, .services-grid, .feature-grid, .tips-grid, .steps-grid, .why-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      border-radius: 32px;
+      padding: 1.5rem;
+      flex: 1 1 260px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s;
+      text-align: center;
+    }
+    .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1.2rem;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 28px;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(145deg, #ffd9e8, #f5c6dd);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    /* price list */
+    .price-list { background: #fff4f8; border-radius: 42px; padding: 2rem; }
+    .price-row { display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px dashed #f0cfdf; font-weight: 500; }
+
+    /* slider testimonial */
+    .slider-container { position: relative; max-width: 700px; margin: auto; overflow: hidden; }
+    .slides { display: flex; transition: transform 0.4s ease; }
+    .slide { flex: 0 0 100%; background: white; border-radius: 32px; padding: 2rem; text-align: center; margin: 0.5rem; box-shadow: var(--shadow-sm); }
+    .slider-btn { background: #f1d7e6; border: none; font-size: 1.8rem; padding: 6px 14px; border-radius: 60px; cursor: pointer; margin: 0 0.5rem; }
+    .dots { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+    .dot { width: 10px; height: 10px; background: #ccb0c0; border-radius: 50%; cursor: pointer; }
+    .dot.active { background: #c85c8e; width: 24px; border-radius: 12px; }
+
+    /* FAQ */
+    .faq-item { background: white; border-radius: 24px; margin-bottom: 1rem; padding: 0 1.2rem; overflow: hidden; }
+    .faq-question { display: flex; justify-content: space-between; padding: 1.2rem 0; font-weight: 700; cursor: pointer; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: 0.3s ease; padding: 0; color: #5d4a5a; }
+    .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 1.2rem; }
+
+    /* contact & map - IMPROVED BOOKING SECTION */
+    .contact-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: stretch;
+    }
+    .booking-card {
+      flex: 1.2;
+      background: white;
+      border-radius: 48px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s;
+    }
+    .booking-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+    .booking-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: #c85c8e;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #3d2b3a;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1.5px solid #f0cfdf;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+      background: #fffefc;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #c85c8e;
+      box-shadow: 0 0 0 3px rgba(200,92,142,0.1);
+    }
+    .form-group textarea {
+      border-radius: 28px;
+      resize: vertical;
+    }
+    .booking-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #25D366, #20b859);
+      color: white;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 0.5rem;
+    }
+    .booking-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37,211,102,0.3);
+    }
+    .info-card {
+      flex: 0.9;
+      background: linear-gradient(135deg, #fff4f8, #ffeef4);
+      border-radius: 48px;
+      padding: 2rem;
+    }
+    .info-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      color: #b84c74;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding: 0.8rem;
+      background: white;
+      border-radius: 32px;
+    }
+    .info-item i {
+      font-size: 1.8rem;
+      color: #c85c8e;
+      width: 45px;
+    }
+    .map-box {
+      margin-top: 1rem;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    input, textarea { width: 100%; padding: 12px; margin: 8px 0; border-radius: 60px; border: 1px solid #f0cfdf; }
+
+    footer { background: #2d1b2c; color: #f3e2ed; text-align: center; padding: 2rem; margin-top: 2rem; border-radius: 32px 32px 0 0; }
+
+    /* animation fade-up */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.6s ease; }
+    .fade-up.appear { opacity: 1; transform: translateY(0); }
+
+    .instagram-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .insta-item { border-radius: 24px; overflow: hidden; aspect-ratio: 1/1; background: #edd5e4; }
+
+    @media (max-width: 780px) {
+      .menu-icon { display: block; }
+      .nav-links { position: fixed; top: 70px; left: -100%; background: #fff9fc; width: 70%; height: 100vh; flex-direction: column; padding: 2rem; gap: 2rem; transition: 0.3s; box-shadow: 2px 0 20px rgba(0,0,0,0.1); border-radius: 0 32px 32px 0; }
+      .nav-links.active { left: 0; }
+      .hero h1 { font-size: 2rem; }
+      .booking-card, .info-card { flex: 1 1 100%; }
+    }
+    
+    .feature-img {
+      border-radius: 24px;
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      background: linear-gradient(135deg, #ffc0d0, #e6c8ff);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Navbar -->
+<nav class="navbar">
+  <div class="logo">💅 GLAZE</div>
+  <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#booking">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- Floating WhatsApp with updated number -->
+<a href="https://wa.me/917897464377?text=Hi%20GLAZE%2C%20I'd%20like%20to%20book%20an%20appointment%20for%20nails%21" class="whatsapp-float" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <img class="hero-bg-img" src="https://images.pexels.com/photos/3992879/pexels-photo-3992879.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Nail Art Background" onerror="this.style.display='none'">
+  <div class="hero-content">
+    <h1>Trendy Nails, Perfect Style 💅</h1>
+    <p>Extensions | Gel Polish | Nail Art</p>
+    <div class="cta-group">
+      <a href="https://wa.me/917897464377?text=Book%20my%20appointment%20now!" class="btn-primary" style="text-decoration:none; display:inline-block;">📱 Book on WhatsApp</a>
+      <a href="tel:+917897464377" class="btn-secondary" style="text-decoration:none; display:inline-block;">📞 Call Now</a>
+    </div>
+    <div class="psych-badge">
+      <span class="badge">✨ 500+ Happy Clients</span>
+      <span class="badge">🔥 Trending Designs</span>
+      <span class="badge">🎁 Festive Offers Available</span>
+      <span class="badge">🎓 Student Discount 10%</span>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Highlights -->
+<section class="section fade-up">
+  <div class="card-grid">
+    <div class="card"><i class="fas fa-spa" style="font-size: 2.2rem; color:#c85c8e;"></i><h3>✨ Hygiene First</h3><p>Sterilized tools, disposable liners, safe gel.</p></div>
+    <div class="card"><i class="fas fa-palette" style="font-size: 2.2rem; color:#b56ab3;"></i><h3>🎨 Expert Artists</h3><p>Certified nail techs with 5+ years experience.</p></div>
+    <div class="card"><i class="fas fa-heart" style="font-size: 2.2rem;"></i><h3>❤️ Premium Quality</h3><p>Long-lasting gel & organic top coats.</p></div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="section fade-up">
+  <h2 class="section-title">✨ Signature Services ✨</h2>
+  <div class="services-grid">
+    <div class="card"><i class="fas fa-hand-peace fa-2x"></i><h3>Extensions</h3><p>Acrylic & soft gel extensions, any length.</p><strong>₹999+</strong></div>
+    <div class="card"><i class="fas fa-brush fa-2x"></i><h3>Nail Art</h3><p>3D, chrome, marble & custom designs.</p><strong>₹199+</strong></div>
+    <div class="card"><i class="fas fa-fill-drip fa-2x"></i><h3>Gel Polish</h3><p>Long-shine gel manicure, 30+ shades.</p><strong>₹599+</strong></div>
+  </div>
+</section>
+
+<!-- Featured Designs -->
+<section class="section fade-up">
+  <h2 class="section-title">🌟 Trending Designs 🌟</h2>
+  <div class="feature-grid">
+    <div class="card">
+      <img class="feature-img" src="https://images.pexels.com/photos/3992879/pexels-photo-3992879.jpeg?auto=compress&cs=tinysrgb&w=600" loading="lazy" onerror="this.src='https://images.pexels.com/photos/3755755/pexels-photo-3755755.jpeg?auto=compress&cs=tinysrgb&w=600'">
+      <p style="margin-top:12px; font-weight:600;">Aura Nails ✨</p>
+    </div>
+    <div class="card">
+      <img class="feature-img" src="https://images.pexels.com/photos/3755755/pexels-photo-3755755.jpeg?auto=compress&cs=tinysrgb&w=600" loading="lazy" onerror="this.src='https://images.pexels.com/photos/3992879/pexels-photo-3992879.jpeg?auto=compress&cs=tinysrgb&w=600'">
+      <p style="margin-top:12px; font-weight:600;">Chrome Mirror 💿</p>
+    </div>
+    <div class="card">
+      <img class="feature-img" src="https://images.pexels.com/photos/3728089/pexels-photo-3728089.jpeg?auto=compress&cs=tinysrgb&w=600" loading="lazy" onerror="this.src='https://images.pexels.com/photos/3992879/pexels-photo-3992879.jpeg?auto=compress&cs=tinysrgb&w=600'">
+      <p style="margin-top:12px; font-weight:600;">French Ombré 🌸</p>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="section fade-up">
+  <h2 class="section-title">📸 Instagram Gallery</h2>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- Price List -->
+<section id="pricing" class="section fade-up">
+  <h2 class="section-title">💸 Glamour Price List</h2>
+  <div class="price-list">
+    <div class="price-row"><span>💅 Gel Manicure + Polish</span><span>₹599</span></div>
+    <div class="price-row"><span>✨ Acrylic Full Set</span><span>₹1299</span></div>
+    <div class="price-row"><span>🎨 Premium Nail Art (per nail)</span><span>₹99</span></div>
+    <div class="price-row"><span>🌟 BIAB Overlay</span><span>₹1499</span></div>
+    <div class="price-row"><span>🌸 Student Combo (Gel+Art)</span><span>₹999</span></div>
+  </div>
+</section>
+
+<!-- Offers Banner -->
+<section class="section fade-up" style="background: linear-gradient(130deg, #ffe6f1, #f3e5ff); border-radius: 48px; margin: 1rem; width: auto;">
+  <div style="text-align: center; padding: 1rem;"><h2>🎉 Festive Offer: 20% OFF on all extensions 🎉</h2><p>Use code GLAZE20 | Limited time</p></div>
+</section>
+
+<!-- Testimonials Slider -->
+<section class="section fade-up">
+  <h2 class="section-title">💬 Client Love</h2>
+  <div class="slider-container">
+    <div class="slides" id="testiSlides"></div>
+    <div style="text-align:center; margin-top: 1rem;">
+      <button class="slider-btn" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+      <button class="slider-btn" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="dots" id="dotsContainer"></div>
+  </div>
+</section>
+
+<!-- Instagram Feed Preview -->
+<section class="section fade-up">
+  <h2 class="section-title">📱 @GLAZE_NAILS</h2>
+  <div class="instagram-grid">
+    <div class="insta-item"><img src="https://images.pexels.com/photos/3992879/pexels-photo-3992879.jpeg?auto=compress&cs=tinysrgb&w=400" loading="lazy" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://images.pexels.com/photos/3755755/pexels-photo-3755755.jpeg?auto=compress&cs=tinysrgb&w=400'"></div>
+    <div class="insta-item"><img src="https://images.pexels.com/photos/3728089/pexels-photo-3728089.jpeg?auto=compress&cs=tinysrgb&w=400" loading="lazy" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://images.pexels.com/photos/3992879/pexels-photo-3992879.jpeg?auto=compress&cs=tinysrgb&w=400'"></div>
+    <div class="insta-item"><img src="https://images.pexels.com/photos/2642320/pexels-photo-2642320.jpeg?auto=compress&cs=tinysrgb&w=400" loading="lazy" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://images.pexels.com/photos/3755755/pexels-photo-3755755.jpeg?auto=compress&cs=tinysrgb&w=400'"></div>
+  </div>
+</section>
+
+<!-- About Studio -->
+<section class="section fade-up">
+  <h2 class="section-title">🌸 About Glaze Studio</h2>
+  <div class="card" style="max-width:800px; margin:auto;">🌸 Founded by passionate nail artists, Glaze is Mumbai's hottest nail destination. We blend Korean gel techniques with Indian trends. Hygiene, creativity & comfort.</div>
+</section>
+
+<!-- Why choose us -->
+<section class="section fade-up">
+  <h2 class="section-title">Why choose us?</h2>
+  <div class="why-grid">
+    <div class="card">🏆 Award-winning designs</div>
+    <div class="card">🕒 Flexible timings 10am-8pm</div>
+    <div class="card">💎 Vegan & cruelty-free products</div>
+  </div>
+</section>
+
+<!-- Nail Care Tips -->
+<section class="section fade-up">
+  <h2 class="section-title">✨ Nail Care Tips</h2>
+  <div class="tips-grid">
+    <div class="card">💧 Hydrate cuticles daily with jojoba oil.</div>
+    <div class="card">🧤 Wear gloves while doing dishes.</div>
+    <div class="card">⏳ Give nails a break between extensions.</div>
+  </div>
+</section>
+
+<!-- Booking Steps -->
+<section class="section fade-up">
+  <h2 class="section-title">How to book</h2>
+  <div class="steps-grid">
+    <div class="card">1️⃣ Choose service</div>
+    <div class="card">2️⃣ WhatsApp us your inspo</div>
+    <div class="card">3️⃣ Pay ₹499 advance</div>
+    <div class="card">4️⃣ Get glam & slay ✨</div>
+  </div>
+</section>
+
+<!-- FAQ Accordion -->
+<section class="section fade-up">
+  <h2 class="section-title">❓ Frequently Asked</h2>
+  <div class="faq" id="faqContainer">
+    <div class="faq-item"><div class="faq-question">How long do gel nails last? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Gel nails last 2-3 weeks with proper care.</div></div>
+    <div class="faq-item"><div class="faq-question">Do you offer home service? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes! We have limited at-home slots in Mumbai.</div></div>
+    <div class="faq-item"><div class="faq-question">Is student discount valid on all services? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">10% off on showing student ID, excludes combos.</div></div>
+  </div>
+</section>
+
+<!-- Google Reviews Style -->
+<section class="section fade-up">
+  <h2 class="section-title">⭐ Google Reviews</h2>
+  <div class="card-grid">
+    <div class="card">⭐⭐⭐⭐⭐ “Obsessed with my chrome nails! Hygienic and quick.” – Priya S.</div>
+    <div class="card">⭐⭐⭐⭐⭐ “Best nail art in town, very patient artists.” – Anjali K.</div>
+    <div class="card">⭐⭐⭐⭐⭐ “They listen to designs, dreamy outcome.” – Meera R.</div>
+  </div>
+</section>
+
+<!-- IMPROVED BOOK YOUR SLOT SECTION with updated number -->
+<section id="booking" class="section fade-up">
+  <h2 class="section-title">📝 Book Your Dream Nails</h2>
+  <div class="contact-map">
+    <!-- Booking Form Card -->
+    <div class="booking-card">
+      <h3>✨ Reserve Your Slot</h3>
+      <p style="margin-bottom: 1.5rem; color: #6b4e62;">Get 10% off on first booking! 🎀</p>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> Full Name</label>
+          <input type="text" id="fullName" placeholder="Aaradhya Sharma" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fab fa-whatsapp"></i> WhatsApp Number</label>
+          <input type="tel" id="mobileNum" placeholder="9876543210" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-calendar-alt"></i> Preferred Date</label>
+          <input type="date" id="bookDate" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-clock"></i> Time Slot</label>
+          <select id="timeSlot">
+            <option>10:00 AM - 12:00 PM</option>
+            <option>12:30 PM - 2:30 PM</option>
+            <option>3:00 PM - 5:00 PM</option>
+            <option>5:30 PM - 7:30 PM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-hand-sparkles"></i> Select Service</label>
+          <select id="serviceSelect">
+            <option>Gel Manicure + Polish (₹599)</option>
+            <option>Acrylic Full Set (₹1299)</option>
+            <option>Nail Art Design (₹199+)</option>
+            <option>BIAB Overlay (₹1499)</option>
+            <option>Student Combo (₹999)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-comment-dots"></i> Inspiration / Notes</label>
+          <textarea rows="2" placeholder="Share your nail inspo or design reference..."></textarea>
+        </div>
+        <button type="submit" class="booking-btn"><i class="fab fa-whatsapp"></i> Confirm via WhatsApp</button>
+      </form>
+    </div>
+    
+    <!-- Info & Location Card -->
+    <div class="info-card">
+      <h3>💖 Quick Info</h3>
+      <div class="info-item">
+        <i class="fas fa-phone-alt"></i>
+        <div><strong>Call us</strong><br>+91 7897464377</div>
+      </div>
+      <div class="info-item">
+        <i class="fab fa-whatsapp"></i>
+        <div><strong>WhatsApp</strong><br>+91 7897464377</div>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <div><strong>Studio</strong><br>Bandra West, Mumbai - 400050</div>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-clock"></i>
+        <div><strong>Hours</strong><br>Mon-Sat: 10am–8pm | Sun: 11am–5pm</div>
+      </div>
+      <div class="map-box">
+        <iframe width="100%" height="180" style="border:0; border-radius: 24px;" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=Bandra%20West%20Mumbai%20nail%20studio&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="section fade-up" style="background:#fbe6f0; border-radius: 48px;">
+  <div style="text-align:center;"><h2>Ready for gorgeous nails? ✨</h2><a href="https://wa.me/917897464377?text=I%20want%20to%20book%20my%20nail%20session" class="btn-primary" style="display:inline-block; margin-top:1rem;">💬 Book on WhatsApp</a></div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 GLAZE Nail Studio — India's trendiest nail hub</p>
+  <p style="margin-top:0.8rem;">📍 Bandra, Mumbai | 📞 +91 7897464377 | ✨ Instagram @glaze.nails</p>
+</footer>
+
+<script>
+  // GALLERY with beautiful images
+  const galleryImages = [
+    "https://images.pexels.com/photos/3992879/pexels-photo-3992879.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/3755755/pexels-photo-3755755.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/3728089/pexels-photo-3728089.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/2642320/pexels-photo-2642320.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/3992842/pexels-photo-3992842.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/3992880/pexels-photo-3992880.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/3755764/pexels-photo-3755764.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/3728088/pexels-photo-3728088.jpeg?auto=compress&cs=tinysrgb&w=600"
+  ];
+  
+  const fallbackGallery = [
+    "https://images.pexels.com/photos/3992879/pexels-photo-3992879.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/3755755/pexels-photo-3755755.jpeg?auto=compress&cs=tinysrgb&w=600"
+  ];
+  
+  const galleryGrid = document.getElementById("galleryGrid");
+  
+  galleryImages.forEach((src, idx) => {
+    const div = document.createElement("div");
+    div.className = "gallery-item";
+    const img = document.createElement("img");
+    img.src = src;
+    img.loading = "lazy";
+    img.onerror = function() {
+      this.onerror = null;
+      this.src = fallbackGallery[idx % fallbackGallery.length];
+    };
+    div.appendChild(img);
+    div.onclick = () => openLightbox(img.src);
+    galleryGrid.appendChild(div);
+  });
+  
+  function openLightbox(imgSrc) {
+    const modal = document.createElement("div");
+    modal.style.position = "fixed"; modal.style.top=0; modal.style.left=0; modal.style.width="100%"; modal.style.height="100%"; modal.style.background="rgba(0,0,0,0.85)"; modal.style.display="flex"; modal.style.alignItems="center"; modal.style.justifyContent="center"; modal.style.zIndex=2000;
+    const bigImg = document.createElement("img");
+    bigImg.src = imgSrc; bigImg.style.maxWidth="90%"; bigImg.style.maxHeight="90%"; bigImg.style.borderRadius="28px"; bigImg.style.objectFit="contain";
+    modal.appendChild(bigImg);
+    modal.onclick = () => modal.remove();
+    document.body.appendChild(modal);
+  }
+
+  // Testimonial Slider
+  const testimonials = [
+    { text: "Absolutely love my new nails! ✨ The studio is so aesthetic and hygienic. Will visit again!", name: "Riya Mehta" },
+    { text: "Got gel extensions and they lasted 3 weeks. The staff is super friendly and talented!", name: "Ananya Sharma" },
+    { text: "Best nail art experience in Mumbai, they replicated my Pinterest board perfectly. ⭐⭐⭐⭐⭐", name: "Neha Kapoor" }
+  ];
+  const slidesContainer = document.getElementById("testiSlides");
+  let slideIndex = 0;
+  function buildSlides() {
+    slidesContainer.innerHTML = "";
+    testimonials.forEach(t => {
+      const slide = document.createElement("div");
+      slide.className = "slide";
+      slide.innerHTML = `<i class="fas fa-quote-left" style="color:#f9a8ba; font-size:2rem;"></i><p style="margin:1rem 0;">“${t.text}”</p><h4>- ${t.name}</h4>`;
+      slidesContainer.appendChild(slide);
+    });
+    updateSlider();
+    createDots();
+  }
+  function updateSlider() { slidesContainer.style.transform = `translateX(-${slideIndex * 100}%)`; updateDots(); }
+  function createDots() {
+    const dotsDiv = document.getElementById("dotsContainer"); dotsDiv.innerHTML = "";
+    testimonials.forEach((_,i) => { let dot = document.createElement("div"); dot.classList.add("dot"); if(i===slideIndex) dot.classList.add("active"); dot.onclick = () => { slideIndex = i; updateSlider(); }; dotsDiv.appendChild(dot); });
+  }
+  function updateDots() { document.querySelectorAll(".dot").forEach((dot, idx) => { if(idx === slideIndex) dot.classList.add("active"); else dot.classList.remove("active"); }); }
+  document.getElementById("nextSlide").onclick = () => { slideIndex = (slideIndex+1)%testimonials.length; updateSlider(); };
+  document.getElementById("prevSlide").onclick = () => { slideIndex = (slideIndex-1+testimonials.length)%testimonials.length; updateSlider(); };
+  buildSlides();
+
+  // FAQ Accordion
+  document.querySelectorAll(".faq-item").forEach(item => {
+    const questionDiv = item.querySelector(".faq-question");
+    questionDiv.addEventListener("click", () => { item.classList.toggle("active"); });
+  });
+
+  // Hamburger menu
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  menuToggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+  document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("active")));
+
+  // Intersection Observer
+  const fadeElements = document.querySelectorAll(".fade-up");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add("appear"); });
+  }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+  fadeElements.forEach(el => observer.observe(el));
+
+  // IMPROVED BOOKING FORM HANDLER with WhatsApp redirect
+  const bookingForm = document.getElementById("bookingForm");
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("mobileNum").value.trim();
+      const date = document.getElementById("bookDate").value;
+      const time = document.getElementById("timeSlot").value;
+      const service = document.getElementById("serviceSelect").value;
+      const notes = document.querySelector("#bookingForm textarea")?.value || "";
+      
+      if (!name || !phone) {
+        alert("Please enter your name and WhatsApp number 💕");
+        return;
+      }
+      
+      const message = `Hi GLAZE! 💅 I'd like to book an appointment.%0A%0A👤 Name: ${encodeURIComponent(name)}%0A📞 WhatsApp: ${phone}%0A📅 Date: ${date}%0A⏰ Time: ${encodeURIComponent(time)}%0A💎 Service: ${encodeURIComponent(service)}%0A📝 Notes: ${encodeURIComponent(notes)}%0A%0A✨ Please confirm my slot!`;
+      const whatsappUrl = `https://wa.me/917897464377?text=${message}`;
+      window.open(whatsappUrl, '_blank');
+    });
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      if(targetId && targetId !== "") {
+        const target = document.getElementById(targetId);
+        if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
